@@ -27,7 +27,6 @@ body{font-family:Arial, sans-serif;background:linear-gradient(135deg, #667eea 0%
 <div class="button-group">
 <button id="rewardBtn" disabled>🎬 বিজ্ঞাপন দেখুন</button>
 <button class="withdraw-btn" onclick="openWithdrawModal()">💳 পয়েন্ট তুলুন</button>
-
 </div>
 </div>
 <div id="withdrawModal" class="modal">
@@ -51,10 +50,8 @@ body{font-family:Arial, sans-serif;background:linear-gradient(135deg, #667eea 0%
 <div id="withdrawMsg"></div>
 </div>
 </div>
-
-</div>
 <script>
-let ZONE_ID = "8699112194";
+let ZONE_ID = "12407905";
 let adsWatched = localStorage.getItem('adsWatched') ? parseInt(localStorage.getItem('adsWatched')) : 0;
 let earnedPoints = localStorage.getItem('earnedPoints') ? parseInt(localStorage.getItem('earnedPoints')) : 0;
 let adReady = false;
@@ -124,16 +121,14 @@ btn.disabled = false;
 const withdrawModal = document.getElementById('withdrawModal');
 function openWithdrawModal(){ withdrawModal.style.display='block'; }
 function closeWithdrawModal(){ withdrawModal.style.display='none'; }
-const referralModal = document.getElementById('referralModal');
 window.onclick = function(e){
 if(e.target == withdrawModal) closeWithdrawModal();
-
 }
 document.getElementById('withdrawForm').addEventListener('submit', function(e){
 e.preventDefault();
-if(isProcessing){ 
-alert("⏳ অপেক্ষা করুন..."); 
-return; 
+if(isProcessing){
+alert("⏳ অপেক্ষা করুন...");
+return;
 }
 const referName = document.getElementById('referName').value.trim();
 const points = parseInt(document.getElementById('pointsToWithdraw').value);
@@ -164,18 +159,12 @@ isProcessing = false;
 }, 1000);
 });
 function sendTelegram(referName, points, date, time, userId){
-const botToken = "9259901764:AAHXlGwuYbaVRd6oIDj3HKNrxPKbJSLzyF8";
-const adminChatId = "6301865935";
-const message = `🚀 <b>নতুন উত্তোলন অনুরোধ</b>\n\n👤 <b>নাম:</b> ${referName}\n💰 <b>পয়েন্ট:</b> ${points}\n📅 <b>তারিখ:</b> ${date}\n🕐 <b>সময়:</b> ${time}\n🆔 <b>ব্যবহারকারী আইডি:</b> ${userId}\n\n✅ অবস্থা: অপেক্ষমাণ`;
-fetch(`https://api.telegram.org/bot${botToken}/sendMessage`,{
+// Send this request to a server-side endpoint that stores the Telegram bot token securely.
+fetch("/api/withdraw",{
 method:"POST",
 headers:{"Content-Type":"application/json"},
-body:JSON.stringify({
-chat_id:adminChatId,
-text:message,
-parse_mode:"HTML"
-})
-}).catch(err => console.error("টেলিগ্রাম ত্রুটি:", err));
+body:JSON.stringify({name:referName, points, date, time, userId})
+}).catch(err => console.error("উত্তোলন অনুরোধ পাঠাতে সমস্যা:", err));
 }
 updateStats();
 </script>
